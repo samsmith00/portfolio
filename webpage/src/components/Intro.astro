@@ -1,0 +1,93 @@
+---
+import { Content } from "@/content/intro.mdx";
+import { LINKS } from "@/consts";
+import img from "@/../public/portrait-dark.webp";
+---
+
+<section>
+  <div class="container">
+    <img src={img.src} id="img" />
+    <div>
+      <h1>Sam Smith</h1>
+      <Content />
+      <span id="copy-status" role="status">
+        {LINKS.map((link, index) => (
+          <>
+            {link.copyText ? (
+              <button type="button" data-copy-email={link.copyText}>
+                Email: {link.copyText}
+              </button>
+            ) : (
+              <a href={link.href}>{link.label}</a>
+            )}
+            {index < LINKS.length - 1 && ", "}
+          </>
+        ))}
+      </span>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    width: 80%;
+    margin-bottom: 3em;
+  }
+
+  button {
+    border: none;
+    background: none;
+    font: root;
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+  }
+  #img {
+    width: 250px;
+    margin-right: 20px;
+  }
+  section :global(p) {
+    margin-bottom: 1em;
+  }
+
+  button {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--theme-link-underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    text-decoration-thickness: 2px;
+    text-decoration-color: #ddd8cc;
+  }
+
+  button:active {
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--theme-link-underline);
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  const status = document.querySelector("#copy-status");
+
+  button?.addEventListener("click", async () => {
+    const email = button.dataset.copyEmail;
+    if (!email || !status) return;
+
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      status.textContent = ` Email: ${email}`;
+    }
+  });
+</script>

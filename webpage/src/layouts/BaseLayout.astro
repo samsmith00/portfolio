@@ -1,0 +1,33 @@
+---
+import Head from "@/components/Head.astro";
+import Header from "@/components/Header.astro";
+
+const { title, headProps } = Astro.props;
+---
+
+<html lang="en">
+  <Head {...headProps} />
+
+  <body>
+    <!-- <Header {title} /> -->
+
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  main {
+    margin: 3em 0;
+    font-size: medium;
+  }
+</style>
