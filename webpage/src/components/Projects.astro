@@ -1,5 +1,15 @@
 ---
-import Projects from "@/content/projects";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { PROJECTS } from "@/content/projects/projects";
 ---
 
-<h2>[projects here]</h2>
+<section>
+  <h2>Projects</h2>
+  <article class="projects">
+    {PROJECTS.map((project) => (
+      <ProjectCard project={project} />
+    ))}
+  </article>
+</section>
+
+<style></style>

@@ -1,22 +1,21 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import BaseLayout from "@/layouts/BaseLayout.astro";
 
-import Notes from '@/components/Notes.astro';
-import Intro from '@/components/Intro.astro';
-import Footer from '@/components/Footer.astro';
-import Projects from "@/components/Projects.astro"
-import { SITE_TITLE } from '@/consts';
-import Experience from '@/components/Experience.astro';
+import Intro from "@/components/Intro.astro";
+import Footer from "@/components/Footer.astro";
+import Projects from "@/components/Projects.astro";
+import Navbar from "@/components/Navbar.astro";
+import { SITE_TITLE } from "@/consts";
+import Experience from "@/components/Experience.astro";
 ---
 
-<BaseLayout title={SITE_TITLE} headProps={{ image: '/og/index.png' }}>
+<BaseLayout title={SITE_TITLE} headProps={{ image: "/og/index.png" }}>
+  <Navbar />
   <Intro />
-  <Experience/>
-  <!-- <h2>Notes:</h2>
-  <Notes /> -->
-  <Projects /> 
+  <Experience />
+  <Projects />
 
-  <Footer slot='footer' />
+  <Footer slot="footer" />
 </BaseLayout>
 
 <style>
@@ -28,5 +27,4 @@ import Experience from '@/components/Experience.astro';
     font-size: 1em;
     font-weight: 400;
   }
-
 </style>

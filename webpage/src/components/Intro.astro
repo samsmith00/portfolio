@@ -1,37 +1,59 @@
 ---
 import { Content } from "@/content/intro.mdx";
-import { LINKS } from "@/consts";
 import img from "@/../public/portrait-dark.webp";
 ---
 
 <section>
   <div class="container">
     <img src={img.src} id="img" />
-    <div>
-      <h1>Sam Smith</h1>
-      <Content />
-      <span id="copy-status" role="status">
-        {LINKS.map((link, index) => (
-          <>
-            {link.copyText ? (
-              <button type="button" data-copy-email={link.copyText}>
-                Email: {link.copyText}
-              </button>
-            ) : (
-              <a href={link.href}>{link.label}</a>
-            )}
-            {index < LINKS.length - 1 && ", "}
-          </>
-        ))}
-      </span>
+    <div class="container-content">
+      <div>
+        <h1>Sam Smith</h1>
+        <Content />
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   section {
-    width: 80%;
     margin-bottom: 3em;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #304568;
+  }
+  .container {
+    display: flex;
+    align-items: flex-start;
+  }
+  .container-content {
+    display: flex;
+    width: 35%;
+  }
+  #img {
+    width: 250px;
+    margin-right: 20px;
+  }
+  .links {
+    padding: 0;
+    list-style: none;
+  }
+  .links li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 24px;
+  }
+  .links img {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+  section :global(p) {
+    margin-bottom: 1em;
+  }
+  h1 {
+    font-size: 40px;
   }
 
   button {
@@ -39,19 +61,6 @@ import img from "@/../public/portrait-dark.webp";
     background: none;
     font: root;
   }
-
-  .container {
-    display: flex;
-    align-items: center;
-  }
-  #img {
-    width: 250px;
-    margin-right: 20px;
-  }
-  section :global(p) {
-    margin-bottom: 1em;
-  }
-
   button {
     padding: 0;
     border: none;
@@ -75,19 +84,3 @@ import img from "@/../public/portrait-dark.webp";
     text-decoration-color: var(--theme-link-underline);
   }
 </style>
-
-<script>
-  const button = document.querySelector<HTMLButtonElement>("[data-copy-email]");
-  const status = document.querySelector("#copy-status");
-
-  button?.addEventListener("click", async () => {
-    const email = button.dataset.copyEmail;
-    if (!email || !status) return;
-
-    try {
-      await navigator.clipboard.writeText(email);
-    } catch {
-      status.textContent = ` Email: ${email}`;
-    }
-  });
-</script>

@@ -1,9 +1,13 @@
 ---
-import Experience from "@/content/experience.mdx";
+import { EXPERIENCE } from "@/content/experience/experience";
+import ExperienceCard from "./ExperienceCard.astro";
 ---
 
 <section>
-  <Experience />
+  <h2>Experience</h2>
+  {EXPERIENCE.map((experience) => (
+    <ExperienceCard experience={experience} />
+  ))}
 </section>
 
 <style>
@@ -11,7 +15,7 @@ import Experience from "@/content/experience.mdx";
     margin-bottom: 3em;
   }
 
-  section :global(p) {
+  section :global(ul) {
     margin-bottom: 1em;
   }
 </style>

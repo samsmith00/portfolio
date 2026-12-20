@@ -1,0 +1,48 @@
+---
+interface Experience {
+  title: string;
+  description: string[];
+  duration: string;
+}
+
+interface Props {
+  experience: Experience;
+}
+
+const { experience }: Props = Astro.props;
+---
+
+<section>
+  <article class="container">
+    <div class="project-header">
+      <h3>{experience.title}</h3>
+      <span class="duration">{experience.duration}</span>
+    </div>
+    <ul>
+      {experience.description.map((text) => (
+        <li>{text}</li>
+      ))}
+    </ul>
+  </article>
+  <div id="end-break"></div>
+</section>
+
+<style>
+  .container {
+    border-top: 1px solid #304568;
+  }
+  .project-header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+  }
+
+  .duration {
+    margin-left: auto;
+    text-align: right;
+  }
+  #end-break {
+    border-top: 1px solid #304568;
+  }
+</style>

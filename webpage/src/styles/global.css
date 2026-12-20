@@ -38,7 +38,10 @@
   --theme-text: light-dark(var(--color-sky-ink), var(--color-klein-white));
   --theme-sub-text: light-dark(var(--color-sky-gray), var(--color-klein-gray));
   --theme-link-underline: var(--theme-sub-text);
-  --theme-code-block: light-dark(var(--color-sky-medium), var(--color-klein-medium));
+  --theme-code-block: light-dark(
+    var(--color-sky-medium),
+    var(--color-klein-medium)
+  );
 
   color-scheme: light dark;
   color: var(--theme-text);
@@ -53,7 +56,10 @@
 }
 
 ::selection {
-  background-color: light-dark(var(--color-sky-medium), var(--color-klein-light));
+  background-color: light-dark(
+    var(--color-sky-medium),
+    var(--color-klein-light)
+  );
 }
 
 code::selection,
@@ -104,13 +110,6 @@ body {
   padding: 7em;
 }
 
-@media (width <= 480px) {
-  body {
-    max-width: 100%;
-    padding: 3em 1em 1em;
-  }
-}
-
 h1,
 h2,
 h3 {
@@ -156,5 +155,4 @@ hr {
 .contains-task-list {
   list-style: none;
   padding-inline-start: 1.2em;
-} 
-
+}

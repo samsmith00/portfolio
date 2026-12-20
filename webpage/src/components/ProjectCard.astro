@@ -1,0 +1,73 @@
+---
+interface Project {
+  title: string;
+  openSource?: boolean;
+  description: string;
+  technologies: string[];
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="container">
+  <div id="content">
+    <h3 id="title">{project.title}</h3>
+    <p id="desc">{project.description}</p>
+    <div class="technologies">
+      {project.technologies.map((tech) => (
+        <span class="tech">{tech}</span>
+      ))}
+    </div>
+  </div>
+  <div id="raylib">[raylib here]</div>
+</article>
+<div id="end-break"></div>
+
+<style>
+  .container {
+    display: flex;
+    border-top: 1px solid #304568;
+    padding: 15px;
+  }
+
+  #content {
+    width: 80%;
+  }
+
+  #title {
+    text-align: left;
+    margin: 5px;
+  }
+
+  #desc {
+    margin: 5px;
+  }
+
+  #raylib {
+    margin: 5px;
+    border: 1px solid;
+    width: 100%;
+  }
+  .technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .tech {
+    color: #90b0d0;
+    border: 1px solid #526a8a;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  #end-break {
+    border-top: 1px solid #304568;
+  }
+</style>

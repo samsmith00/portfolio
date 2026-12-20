@@ -1,0 +1,195 @@
+---
+import { LINKS } from "@/consts";
+import CloseBtn from "@/../public/close.svg";
+import Resume from "/resume.pdf";
+import Resumeimg from "@/../public/resume.jpg";
+---
+
+<nav class="navbar">
+  <ul class="links">
+    {LINKS.map((link) => (
+      <li>
+        {link.copyText ? (
+          <button type="button" data-copy={link.copyText}>
+            <img src={link.icon.src} alt="" />
+            <span>{link.label}</span>
+          </button>
+        ) : link.modal ? (
+          <button type="button" id="modal-open">
+            <img src={link.icon.src} />
+            <span>{link.label}</span>
+          </button>
+        ) : (
+          <a href={link.href} target="_blank">
+            <img src={link.icon.src} alt="" />
+            <span>{link.label}</span>
+          </a>
+        )}
+      </li>
+    ))}
+  </ul>
+  <span id="copy-status" role="status"></span>
+</nav>
+<dialog id="modal-resume">
+  <button class="button" id="modal-close">
+    <img src={CloseBtn.src} id="close-img" alt="close" />
+  </button>
+  <iframe src={Resume}></iframe>
+</dialog>
+
+<script>
+  const setCopyLink = () => {
+    document
+      .querySelectorAll<HTMLElement>(".navbar [data-copy]")
+      .forEach((item) => {
+        const label = item.querySelector("span");
+        const value = item.dataset.copy;
+        if (!label || !value) return;
+
+        const original = label.textContent;
+        let timerId: number;
+        item.addEventListener("click", async () => {
+          const status = document.querySelector("#copy-status");
+          if (status) status.textContent = "";
+          try {
+            await navigator.clipboard.writeText(value);
+            window.clearTimeout(timerId);
+            label.textContent = "copied";
+            timerId = window.setTimeout(() => {
+              label.textContent = original;
+            }, 1000);
+          } catch {
+            window.clearTimeout(timerId);
+            label.textContent = original;
+            if (status) status.textContent = "Copy manually: " + value;
+          }
+        });
+      });
+  };
+
+  const setModalBtn = () => {
+    const modal = document.getElementById("modal-resume") as HTMLDialogElement;
+    const modalBtn = document.getElementById("modal-open");
+    if (!modal) return;
+    if (!modalBtn) return;
+    modalBtn.addEventListener("click", () => modal.showModal());
+  };
+
+  const setModalCloseBtn = () => {
+    const modal = document.getElementById("modal-resume") as HTMLDialogElement;
+    const modalCloseBtn = document.getElementById("modal-close");
+    if (!modal) return;
+    if (!modalCloseBtn) return;
+    modalCloseBtn.addEventListener("click", () => modal.close());
+  };
+
+  //------------------------------------------
+  setCopyLink();
+  setModalBtn();
+  setModalCloseBtn();
+</script>
+
+<style>
+  .navbar {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    padding-block: 1rem;
+    border-bottom: 1px solid #304568;
+  }
+
+  .brand {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  dialog {
+    border: none;
+    border-radius: 8px;
+    margin: auto;
+    padding: 0;
+    width: min(92vw, 72rem);
+    height: 90dvh;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  }
+
+  dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  dialog iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .links a,
+  .links button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    color: #90b0d0;
+    text-decoration: none;
+    font: inherit;
+  }
+
+  .links button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .links img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .links a:hover,
+  .links button:hover {
+    color: var(--theme-text);
+  }
+
+  #copy-status {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    font-size: 0.75rem;
+  }
+  #modal-close {
+    justify-self: end;
+    display: grid;
+    padding: 0.5rem;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+  }
+  #close-img {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    justify-content: right;
+  }
+</style>
