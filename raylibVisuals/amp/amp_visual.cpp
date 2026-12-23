@@ -6,6 +6,7 @@
 
 static float pi = std::numbers::pi_v<float>;
 
+static const float duration = 3.f;
 static float startAngle = (4.f * pi) / 6.f;
 static float endAngle = startAngle + ((2 * pi) - (pi / 3.f));
 
@@ -31,8 +32,6 @@ struct Signal
 static void updateAmp(Signal *signal, float dt)
 {
     // update dials
-    const float duration = 3.f;
-
     elapsed = std::fmod(elapsed + dt, 3.f * duration);
 
     int stage = static_cast<int>(elapsed / duration);
