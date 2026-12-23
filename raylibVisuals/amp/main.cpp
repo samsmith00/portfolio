@@ -14,10 +14,13 @@ int main()
         float dt = GetFrameTime();
 
         BeginDrawing();
-        ClearBackground(RAYWHITE);
+        ClearBackground(GetColor(0x526077FF));
 
-        // DrawText("Changing the text", 190, 200, 24, DARKBLUE);
+        const Color blue = GetColor(0x8B95A5FF);
         renderAmp(screenWidth, screenHeight, dt);
+
+        DrawText("Volume", 130, 140, 24, blue);
+        DrawText("Gain", 260, 140, 24, blue);
         EndDrawing();
     }
 

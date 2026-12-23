@@ -1,12 +1,19 @@
 #include <cmath>
 #include <vector>
 #include <numbers>
+#include <iostream>
 #include "raylib.h"
 
 static constexpr float pi = std::numbers::pi_v<float>;
 
-static constexpr float startAngle = (4.f * pi) / 6.f;
-static constexpr float endAngle = startAngle + ((2 * pi) - (pi / 3.f));
+static float startAngle = (4.f * pi) / 6.f;
+static float endAngle = startAngle + ((2 * pi) - (pi / 3.f));
+
+static float gainFactor = 1.f;
+static float maxGain = 8.f;
+static float volumeFactor = 1.f;
+static float minVolume = 1.f;
+static float maxVolume = 2.5f;
 
 static float volumeAngle = startAngle;
 static float gainAngle = startAngle;
@@ -56,10 +63,18 @@ static void updateAmp(Signal *signal, float dt)
         float x = static_cast<float>(i) / (signal->samples.size() - 1);
 
         float sampleTime = signal->t + x * windowDuration;
+        float x_n = sinf(2.f * pi * signal->frequency * sampleTime);
+        float y = signal->amplitude * std::tanh(gainFactor * x_n);
 
-        signal->samples[i] = signal->amplitude *
-                             sinf(2.f * pi * signal->frequency * sampleTime);
+        // signal->samples[i] = signal->amplitude * sinf(2.f * pi * signal->frequency * sampleTime);
+        signal->samples[i] = volumeFactor * y;
     }
+
+    // Update Gain
+    gainFactor = 1.f + ((maxGain - 1.f) / (endAngle - startAngle)) * (gainAngle - startAngle);
+
+    // Update Volume
+    volumeFactor = minVolume + ((maxVolume - minVolume) / (endAngle - startAngle)) * (volumeAngle - startAngle);
 }
 
 static void drawAmp(int screenWidth, int screenHeight, Signal *signal)
