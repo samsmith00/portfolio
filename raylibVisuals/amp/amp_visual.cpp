@@ -49,13 +49,13 @@ static void updateAmp(Signal *signal, float dt)
     // Update Signal
     signal->t += dt * signal->speed;
 
-    //float windowDuration = 1.0f;
+    float windowDuration = 1.0f;
 
     for (size_t i = 0; i < signal->samples.size(); i++)
     {
         float x = static_cast<float>(i) / (signal->samples.size() - 1);
 
-        float sampleTime = signal->t + x;
+        float sampleTime = signal->t + x * windowDuration;
 
         signal->samples[i] = signal->amplitude *
                              sinf(2.f * pi * signal->frequency * sampleTime);
