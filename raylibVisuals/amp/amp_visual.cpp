@@ -4,7 +4,7 @@
 #include <iostream>
 #include "raylib.h"
 
-static constexpr float pi = std::numbers::pi_v<float>;
+static float pi = std::numbers::pi_v<float>;
 
 static float startAngle = (4.f * pi) / 6.f;
 static float endAngle = startAngle + ((2 * pi) - (pi / 3.f));
