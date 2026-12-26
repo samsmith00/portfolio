@@ -1,13 +1,14 @@
 ---
+import { existsSync } from "node:fs";
 import { LINKS } from "@/consts";
 import CloseBtn from "@/../public/close.svg";
-import Resume from "/resume.pdf";
-import Resumeimg from "@/../public/resume.jpg";
+const resumeAvailable = existsSync("public/resume.pdf");
+const resumeUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/resume.pdf`;
 ---
 
 <nav class="navbar">
   <ul class="links">
-    {LINKS.map((link) => (
+    {LINKS.filter((link) => !link.modal || resumeAvailable).map((link) => (
       <li>
         {link.copyText ? (
           <button type="button" data-copy={link.copyText}>
@@ -30,12 +31,14 @@ import Resumeimg from "@/../public/resume.jpg";
   </ul>
   <span id="copy-status" role="status"></span>
 </nav>
-<dialog id="modal-resume">
-  <button class="button" id="modal-close">
-    <img src={CloseBtn.src} id="close-img" alt="close" />
-  </button>
-  <iframe src={Resume}></iframe>
-</dialog>
+{resumeAvailable && (
+  <dialog id="modal-resume">
+    <button class="button" id="modal-close">
+      <img src={CloseBtn.src} id="close-img" alt="close" />
+    </button>
+    <iframe src={resumeUrl} title="Résumé"></iframe>
+  </dialog>
+)}
 
 <script>
   const setCopyLink = () => {

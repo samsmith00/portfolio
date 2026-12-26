@@ -32,7 +32,7 @@ const { project } = Astro.props;
   {project.visual && (
     <div class="raylib">
       <iframe
-        src={project.visual.src}
+        src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}${project.visual.src}`}
         title={project.visual.title}
         class={project.visual.class}
       ></iframe>
