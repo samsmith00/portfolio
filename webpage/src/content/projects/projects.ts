@@ -2,7 +2,7 @@ export const PROJECTS = [
     {
         title: "Neural Amp Emulation",
         description:
-            "Emulating a guitar amplifier using an LSTM neural network with a focus on recurrent architectures, mathematical foundations, and real-time audio processing.",
+            "Emulating a guitar amplifier using an LSTM neural network with a focus on the mathematical foundations, real-time audio processing, and RNN/LSTM architectures.",
         technologies: ["Python", "C++", "PyTorch", "JUCE", "NumPy", "Matplotlib"],
         visual: { src: "/comparison-visuals.html", title: "Comparison Visualization", class: "comparison-visual" }
     },
@@ -32,7 +32,7 @@ export const PROJECTS = [
     {
         title: "Phase Vocoder Pitch Shifter",
         description:
-            "A real-time audio pitch-shifting plugin that implements the Short-Time Fourier Transform, phase correction, and overlap-add synthesis for frequency-domain pitch shifting.",
+            "A real-time audio pitch-shifting plugin that implements the Phase Vocoder approach. It uses the Short-Time Fourier Transform, phase correction, and overlap-add synthesis for frequency-domain pitch shifting.",
         technologies: ["C++", "JUCE", "CMake", "Matplotlib"],
         visual: { src: "/frequency-visuals.html", title: "Frequency Visualization", class: "frequency-visual" }
     },
