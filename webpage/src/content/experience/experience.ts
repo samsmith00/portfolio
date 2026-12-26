@@ -19,7 +19,7 @@ export const EXPERIENCE = [
         title: "Teaching Assistant | CS 120 Data Structures and Algorithms",
         duration: "September 2025 - December 2025",
         description: [
-            "Tutored students one-on-one during weekly labs on linked lists, recursion, and sorting.",
+            "Helped students during weekly labs covering common data structures, binary search, recursion, and sorting algorithms.",
         ],
     },
 ];
