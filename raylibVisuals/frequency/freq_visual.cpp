@@ -160,7 +160,6 @@ static SignalGenerator initializeSignals()
 {
     SignalGenerator generator = {
         .Signals = {{
-            // Amplitude, frequency (Hz)
             {1.f, 2.f},
             {2.f, 1.f},
             {1.f, 0.3f},
