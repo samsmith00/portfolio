@@ -3,11 +3,11 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 
-import { SITE_URL } from "./src/consts";
+const site = process.env.SITE_URL;
 
 export default defineConfig({
-  site: SITE_URL,
-  integrations: [sitemap(), mdx()],
+  site,
+  integrations: site ? [sitemap(), mdx()] : [mdx()],
   markdown: {
     shikiConfig: { theme: "css-variables" }
   }

@@ -1,31 +1,17 @@
-# Twoism
+# Sam Smith’s portfolio
 
-An Astro template for a short intro and a list of notes. Named after the 1995 Boards of Canada EP.
+Built with Astro, adapted from [Twoism](https://github.com/esafev/twoism).
 
-Demo: [twoism.pages.dev](https://twoism.pages.dev)
-
-## Preview
-
-| Light | Dark |
-| --- | --- |
-| ![Home page in light mode](.github/assets/home-light.webp) | ![Home page in dark mode](.github/assets/home-dark.webp) |
-| ![A note in light mode](.github/assets/note-light.webp) | ![A note in dark mode](.github/assets/note-dark.webp) |
-
-## Start
+Run these commands from the webpage directory.
 
 ```sh
-bun create astro@latest --template esafev/twoism
-bun run dev
+npm ci
+npm run dev
+npm run build
 ```
 
-## Customize
+The production build goes to `dist/`. Set `SITE_URL` to the deployed site’s absolute URL to generate a sitemap.
 
-Your name, links and site URL live in `src/consts.ts`, the intro in `src/content/intro.mdx`, notes in `src/content/notes`.
+Edit links in `src/consts.ts` and portfolio content in `src/content/`. The intro and project cards load visuals from `public/`. Keep each raylib HTML file alongside its matching JavaScript and WebAssembly files. Provide `public/resume.pdf` separately for deployment because Git ignores it.
 
-## Scripts
-
-```sh
-bun run note:create "Title" "Description"   # draft note
-bun run portrait:create photo.jpg           # dithered portrait, macOS
-bun run image:dither photo.jpg              # dithered image for a note
-```
+The image tools use Bun. Run `bun run portrait:create photo.jpg` on macOS to regenerate portraits, or `bun run image:dither photo.jpg` to process another image.

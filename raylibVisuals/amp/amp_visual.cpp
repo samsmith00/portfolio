@@ -120,6 +120,10 @@ static void drawAmp(int screenWidth, int screenHeight, Signal *signal)
     DrawLineEx(volumeCenter, volumeEnd, 2.0f, blue);
     DrawLineEx(gainCenter, gainEnd, 2.0f, blue);
 
+    // Draw knob labels
+    DrawText("Volume", 130, 140, 24, blue);
+    DrawText("Gain", 260, 140, 24, blue);
+
     // Draw Signal
     float signalX = rect.x + rect.width / 2.f + padding;
     float signalWidth = rect.width / 2.f - 2.f * padding;

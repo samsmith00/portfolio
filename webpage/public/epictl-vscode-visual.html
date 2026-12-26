@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epictl VS Code extension workflow</title>
+<style>
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("./fonts/IBMPlexMono-Regular.woff2") format("woff2");
+    font-display: swap;
+  }
+  :root {
+    color-scheme: dark;
+    font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    font-size: clamp(9px, 3.05vw, 15px);
+    line-height: 1.45;
+    color: #ddd8cc;
+    background: #121212;
+    --blue: #90b0d0;
+    --line: #304568;
+    --muted: #9da6b7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: .5rem; min-height: 100svh; display: grid; align-items: center; }
+  figure { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: .4rem; overflow: hidden; }
+  figcaption { padding: .55rem .9rem; background: #18212e; color: var(--blue); border-bottom: 1px solid var(--line); }
+  .views { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .view { min-width: 0; padding: .65rem .7rem; }
+  .view + .view { border-left: 1px solid var(--line); }
+  h2 { margin: 0 0 .45rem; font-size: .88rem; font-weight: normal; color: var(--muted); }
+  .group { margin: 0 0 .2rem; }
+  .selected { margin: 0; padding: .23rem .45rem; border-left: 2px solid var(--blue); background: #182844; color: #b0d4f8; }
+  dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .28rem .65rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .actions { margin: .55rem 0 0; color: var(--blue); font-size: .88rem; }
+</style>
+</head>
+<body>
+<figure aria-label="Illustration of a sample BPM selected in the Epictl Explorer and shown in the BPM editor">
+  <figcaption>Epictl · VS Code extension</figcaption>
+  <div class="views">
+    <section class="view">
+      <h2>Epictl Explorer</h2>
+      <p class="group"><span aria-hidden="true">▾</span> Method Directives</p>
+      <p class="selected">Demo BPM</p>
+    </section>
+    <section class="view">
+      <h2>BPM Editor</h2>
+      <dl>
+        <dt>Name</dt><dd>Demo BPM</dd>
+        <dt>Enabled</dt><dd>Yes</dd>
+        <dt>Local code</dt><dd>demo.cs</dd>
+      </dl>
+      <p class="actions">Open Code File · Apply</p>
+    </section>
+  </div>
+</figure>
+</body>
+</html>

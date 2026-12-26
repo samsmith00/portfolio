@@ -1,3 +1,0 @@
-/Users/samsmith/Desktop/portfolioWeb/raylibVisuals/build-course/CMakeFiles/dsp-visuals.dir
-/Users/samsmith/Desktop/portfolioWeb/raylibVisuals/build-course/CMakeFiles/edit_cache.dir
-/Users/samsmith/Desktop/portfolioWeb/raylibVisuals/build-course/CMakeFiles/rebuild_cache.dir

@@ -52,6 +52,9 @@ yarn-error.log*
 # ==========================================
 dist/
 build/
+/raylibVisuals/**/build-*/
+/raylibVisuals/**/cmake-build-*/
+/raylibVisuals/**/CMakeUserPresets.json
 out/
 coverage/
 node_modules/

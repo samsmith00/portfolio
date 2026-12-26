@@ -1,9 +1,15 @@
 ---
+interface Visual {
+  src: string;
+  title: string;
+  class: string;
+}
 interface Project {
   title: string;
   openSource?: boolean;
   description: string;
   technologies: string[];
+  visual?: Visual;
 }
 
 interface Props {
@@ -23,19 +29,29 @@ const { project } = Astro.props;
       ))}
     </div>
   </div>
-  <div id="raylib">[raylib here]</div>
+  {project.visual && (
+    <div class="raylib">
+      <iframe
+        src={project.visual.src}
+        title={project.visual.title}
+        class={project.visual.class}
+      ></iframe>
+    </div>
+  )}
 </article>
 <div id="end-break"></div>
 
 <style>
   .container {
     display: flex;
+    gap: 1rem;
     border-top: 1px solid #304568;
     padding: 15px;
   }
 
   #content {
-    width: 80%;
+    flex: 1;
+    min-width: 0;
   }
 
   #title {
@@ -47,11 +63,37 @@ const { project } = Astro.props;
     margin: 5px;
   }
 
-  #raylib {
-    margin: 5px;
-    border: 1px solid;
-    width: 100%;
+  .raylib {
+    --stretch: 1.18;
+    flex: none;
+    width: calc(38% * var(--stretch));
+    max-width: calc(26rem * var(--stretch));
+    align-self: center;
+    overflow: clip;
+    clip-path: inset(0 2px 0 0);
   }
+
+  .raylib iframe {
+    display: block;
+    width: calc(100% / var(--stretch));
+    aspect-ratio: 16 / 9;
+    height: auto;
+    transform: scaleX(var(--stretch));
+    transform-origin: left center;
+    border: 0;
+  }
+
+  @media (max-width: 48rem) {
+    .container {
+      flex-direction: column;
+    }
+
+    .raylib {
+      --stretch: calc(10 / 9);
+      width: 100%;
+    }
+  }
+
   .technologies {
     display: flex;
     flex-wrap: wrap;

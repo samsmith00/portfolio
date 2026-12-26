@@ -1,29 +1,45 @@
 #include "raylib.h"
 #include "amp_visual.h"
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten/emscripten.h>
+#endif
+
+const int screenWidth = 800;
+const int screenHeight = 450;
+const auto color = GetColor(0x121212FF);
+void UpdateDrawFrame()
+{
+    float dt = GetFrameTime();
+
+    BeginDrawing();
+    ClearBackground(color);
+
+    renderAmp(screenWidth, screenHeight, dt);
+
+    EndDrawing();
+}
+
 int main()
 {
-    const int screenWidth = 800;
-    const int screenHeight = 450;
+    InitWindow(screenWidth, screenHeight, "Amp Visual");
 
-    InitWindow(screenWidth, screenHeight, "DSP");
+#ifdef __EMSCRIPTEN__
+
+    emscripten_set_main_loop(UpdateDrawFrame, 0, 1);
+
+#else
+
     SetTargetFPS(60);
 
     while (!WindowShouldClose())
     {
-        float dt = GetFrameTime();
-
-        BeginDrawing();
-        ClearBackground(GetColor(0x526077FF));
-
-        const Color blue = GetColor(0x8B95A5FF);
-        renderAmp(screenWidth, screenHeight, dt);
-
-        DrawText("Volume", 130, 140, 24, blue);
-        DrawText("Gain", 260, 140, 24, blue);
-        EndDrawing();
+        UpdateDrawFrame();
     }
 
     CloseWindow();
+
+#endif
+
     return 0;
 }

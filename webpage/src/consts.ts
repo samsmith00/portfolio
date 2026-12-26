@@ -4,12 +4,6 @@ import emialIcon from "@/../public/email.svg";
 import linkedInIcon from "@/../public/linkedin.svg";
 import resumeIcon from "@/../public/resume.svg";
 
-export const PORTRAIT: { light: string; dark?: string } | undefined = {
-  light: '/portrait-light.webp',
-  dark: '/portrait-dark.webp',
-};
-
-
 export const LINKS = [
   { label: 'ssmith27@wooster.edu', copyText: 'ssmith27@wooster.edu', icon: emialIcon },
   { label: 'GitHub', href: 'https://github.com/samsmith00', icon: gitIcon },
